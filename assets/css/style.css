@@ -302,10 +302,10 @@ p { color: var(--muted); text-wrap: pretty; }
 .testimonial-card:nth-child(3) { --testimonial-accent: #8969bb; --testimonial-bg: #f5f0ff; }
 .testimonial-card:nth-child(4) { --testimonial-accent: #3a9a70; --testimonial-bg: #effaf4; }
 .testimonial-card:nth-child(5) { --testimonial-accent: #d65b79; --testimonial-bg: #fff1f4; }
-.testimonial-card blockquote { position: relative; z-index: 1; flex: 1; margin: 0 0 25px; color: var(--navy); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.8; }
+.testimonial-card blockquote { position: relative; z-index: 1; margin: 0 0 12px; color: var(--navy); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.8; }
 .testimonial-card blockquote p { margin-bottom: 1em; }
 .testimonial-card blockquote p:last-child { margin-bottom: 0; }
-.testimonial-card figcaption { position: relative; z-index: 1; display: grid; gap: 4px; padding-top: 17px; border-top: 1px solid rgba(11,28,62,.12); }
+.testimonial-card figcaption { position: relative; z-index: 1; display: grid; gap: 4px; padding-top: 9px; border-top: 1px solid rgba(11,28,62,.12); }
 .testimonial-card figcaption strong { color: var(--navy); font-size: .9rem; }
 .testimonial-card figcaption span { color: var(--muted); font-size: .82rem; }
 .testimonial-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
