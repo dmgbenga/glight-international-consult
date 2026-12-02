@@ -11,7 +11,7 @@ Website for **Glight International Consult Limited**, branded **Glight Tech Ment
 
 The public website is a dependency-free, multi-page HTML/CSS/JavaScript site. Shared navigation, footer, announcements and form interactions live in `assets/js/script.js`; page content and SEO metadata live in the root HTML pages. Images, including Glight's supplied logo and learning photos, are local to `assets/images`; supplied videos are local to `assets/videos`.
 
-Vercel serves the static pages and Node.js serverless functions in `api/`. Registration records and rate-limit digests are stored in Google Sheets through server-side service-account credentials. The admin dashboard uses one administrator email/password configured in Vercel and signed, `HttpOnly` session cookies. Resend can send registration notifications. No database or authentication secret is included in browser code. There is no frontend framework, package installation or build step.
+The public registration page embeds a Google Form whose responses are linked to a Google Sheets spreadsheet. Vercel also serves Node.js serverless functions in `api/`, including the legacy direct-registration API and admin dashboard; those functions do not receive the current Google Form responses. The legacy dashboard uses an administrator email/password configured in Vercel and signed, `HttpOnly` session cookies. There is no frontend framework, package installation or build step.
 
 GitHub is the source repository; Vercel is required to run the API functions. GitHub Pages alone cannot provide the secure registration API or admin dashboard.
 
@@ -32,17 +32,23 @@ Testimonials are published only after Glight has permission to use the wording a
 
 ## Student registration and privacy
 
-The registration form is for a parent or legal guardian. It collects the guardian's contact details, student name, age, class, programme interest, physical/online learning mode, parental consent and optional additional information. Server-side validation enforces age 3–18, a listed programme, learning mode and consent. Undergraduates and graduates seeking specialist IT skills can contact Glight directly. The API returns a unique `GL-YYYY-...` reference and does not return the student's submitted information.
+The public registration form is for a parent or legal guardian. It collects the guardian's contact details, student name, age, class, programme interest, physical/online learning mode, parental consent and optional additional information. Google Forms validates the age as 3–18 and the email address, and does not require respondents to sign in. Responses are saved to the spreadsheet linked from the form's Responses tab, and new-response email notifications are enabled for the form owner. Undergraduates and graduates seeking specialist IT skills can contact Glight directly.
 
-Google Sheets is the primary and only registration store. If the spreadsheet is not configured or cannot accept a registration, the API reports an error instead of silently saving to another service. The administrator dashboard supports search, programme/mode/status filters, pagination, status updates, authorised deletion, CSV export and registration totals. Keep the spreadsheet private and share it only with staff who need access.
+The current public form does not use `/api/register`; its responses are not shown in the legacy administrator dashboard. Review current responses in Google Forms or its linked spreadsheet, and restrict spreadsheet sharing to staff who need access. The legacy API and dashboard remain available for older direct-API records.
+
+## Legacy registration API and administrator setup
+
+The legacy `/api/register` endpoint validates age 3–18, a listed programme, learning mode and consent. It writes records and rate-limit digests to Google Sheets through server-side service-account credentials and returns a unique `GL-YYYY-...` reference without returning submitted student information. Its administrator dashboard supports search, programme/mode/status filters, pagination, status updates, authorised deletion, CSV export and registration totals.
 
 The server stores a keyed digest—not a raw IP address—to limit registrations to five attempts per digest in a 15-minute window. Google Sheets does not support atomic rate-limit updates, so concurrent requests may exceed that limit. Treat the sheet-based limit as best-effort and enable an additional Vercel Firewall or equivalent rate limit for `/api/register` before accepting public submissions. Expired digests are cleared by a daily Vercel Cron task.
 
 Registration notifications use Resend from the server. When configured, the API emails a confirmation to the parent/guardian and a minimal new-registration alert to Glight. Registration data is written to the sheet before email is attempted; a notification failure does not invalidate a stored registration. The form reports when an email could not be confirmed, so do not resubmit solely to retry email.
 
-Before accepting live child registrations, Glight should approve a student-record retention schedule and review the privacy notice and consent language against applicable privacy requirements. The privacy notice flags these decisions rather than making unsupported legal or data-retention claims.
+For the current Google Form and any future use of the legacy API, Glight should approve a student-record retention schedule and review the privacy notice and consent language against applicable privacy requirements. The privacy notice flags these decisions rather than making unsupported legal or data-retention claims.
 
-## Google Sheets and administrator setup
+## Legacy Google Sheets API and administrator setup
+
+The following service-account and Vercel setup is for the legacy `/api/register` endpoint and admin dashboard. It is not needed for responses submitted through the current public Google Form.
 
 1. Create a private Google spreadsheet and enable the Google Sheets API in its Google Cloud project.
 2. Create a service account and share the spreadsheet with its email as an **Editor**. Keep the sheet restricted to authorised staff.

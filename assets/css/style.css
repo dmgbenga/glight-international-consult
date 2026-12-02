@@ -386,6 +386,8 @@ a.contact-card:hover { transform: translateY(-3px); border-color: #e6b487; box-s
 .small-copy { margin-top: 20px; font-size: .82rem; }
 .small-copy a { color: var(--orange-dark); text-decoration: underline; text-underline-offset: 3px; }
 .registration-form, .admin-login { padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--gradient-surface); box-shadow: var(--shadow); }
+.registration-form-embed { min-width: 0; }
+.registration-form-iframe { display: block; width: 100%; min-height: 1800px; border: 0; background: var(--white); }
 .form-heading { margin-bottom: 28px; }
 .form-heading h2 { margin-bottom: 7px; font-size: 1.8rem; }
 .form-heading p { margin-bottom: 0; font-size: .85rem; }
@@ -598,6 +600,7 @@ fieldset legend { width: 100%; margin-bottom: 13px; padding-bottom: 9px; border-
   .footer-brand { grid-column: 1 / -1; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
   .registration-form, .admin-login { padding: 21px 17px; }
+  .registration-form-iframe { min-height: 2200px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
