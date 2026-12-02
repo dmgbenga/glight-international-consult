@@ -381,7 +381,9 @@ function setupRegistrationForm() {
         showFeedback(feedback, result.error || 'Registration could not be submitted. Please check the form and try again.');
         return;
       }
-      if (typeof result.reference !== 'string' || !/^GL-\d{4}-[A-F0-9]{12}$/.test(result.reference)) {
+      if (typeof result.reference !== 'string' ||
+          !/^GL-\d{4}-[A-F0-9]{12}$/.test(result.reference) ||
+          result.sheetStatus !== 'appended') {
         throw new Error('The registration service returned an invalid confirmation. Please contact Glight.');
       }
 
@@ -405,13 +407,7 @@ function setupRegistrationForm() {
         emailNotice.textContent = 'Your registration was saved, but email delivery could not be confirmed. Keep your reference and please do not submit it again.';
       }
       const sheetNotice = document.createElement('span');
-      if (result.sheetStatus === 'appended') {
-        sheetNotice.textContent = 'Your registration details were also added to Glight’s tracking sheet.';
-      } else if (result.sheetStatus === 'not_configured') {
-        sheetNotice.textContent = 'Your registration was saved, but its spreadsheet copy is not configured yet. Keep your reference and please do not submit it again.';
-      } else {
-        sheetNotice.textContent = 'Your registration was saved, but the spreadsheet copy could not be confirmed. Keep your reference and please do not submit it again.';
-      }
+      sheetNotice.textContent = 'Your registration details were stored in Glight’s registration sheet.';
       confirmation.append(heading, detail, reference, emailNotice, sheetNotice);
       feedback.append(confirmation);
     } catch (error) {

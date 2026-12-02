@@ -2,7 +2,7 @@
 
 const crypto = require('node:crypto');
 const { sendJson, logApiError } = require('../../lib/http');
-const { supabaseRequest } = require('../../lib/supabase');
+const { cleanupGoogleSheetsRateLimits } = require('../../lib/google-sheets');
 
 function isAuthorized(req) {
   const secret = process.env.CRON_SECRET;
@@ -19,16 +19,9 @@ module.exports = async function cleanupRateLimits(req, res) {
   }
   if (!isAuthorized(req)) return sendJson(res, 401, { error: 'Unauthorized.' });
 
-  const cutoff = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-  const query = new URLSearchParams({ window_started_at: `lt.${cutoff}` });
   try {
-    const response = await supabaseRequest(`/rest/v1/registration_rate_limits?${query.toString()}`, {
-      method: 'DELETE',
-      serviceRole: true,
-      prefer: 'return=minimal'
-    });
-    if (!response.ok) throw new Error(`Rate-limit cleanup returned HTTP ${response.status}.`);
-    return sendJson(res, 200, { ok: true });
+    const result = await cleanupGoogleSheetsRateLimits(1800);
+    return sendJson(res, 200, { ok: true, removed: result.deleted });
   } catch (error) {
     logApiError('rate-limit-cleanup', error);
     return sendJson(res, 503, { error: 'Rate-limit cleanup could not be completed.' });

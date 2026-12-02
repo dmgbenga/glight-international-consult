@@ -11,7 +11,7 @@
 <main id="main-content"><section class="page-hero page-hero-compact"><div class="container page-hero-content"><p class="eyebrow">Glight administration</p><h1>Registration <span class="text-gold">dashboard.</span></h1><p>Private access for authorised Glight administrators.</p></div></section>
 <section class="section"><div class="container admin-container">
   <form class="admin-login" data-admin-login hidden>
-    <p class="eyebrow">Administrator sign in</p><h2>Welcome back.</h2><p>Sign in using an authorised Supabase account.</p>
+    <p class="eyebrow">Administrator sign in</p><h2>Welcome back.</h2><p>Sign in using the administrator credentials configured for this website.</p>
     <label class="field">Email address<input type="email" name="email" autocomplete="username" required></label>
     <label class="field">Password<input type="password" name="password" autocomplete="current-password" required></label>
     <div class="form-feedback" data-admin-login-feedback role="status" aria-live="polite"></div>
@@ -27,7 +27,7 @@
       <label class="field">Search student or parent<input type="search" data-admin-search maxlength="80" placeholder="Enter a name"></label>
       <label class="field">Programme<select data-admin-programme><option value="">All programmes</option><option>Coding and Programming</option><option>Robotics and Automation</option><option>Scratch Programming</option><option>MIT App Inventor</option><option>Arduino and Electronics</option><option>Python Programming</option><option>HTML, CSS and JavaScript</option><option>Web and App Development</option><option>Digital Skills and Productivity Training</option><option>AI and Technology Workshops</option></select></label>
       <label class="field">Learning mode<select data-admin-learning-mode><option value="">All modes</option><option value="Physical">Physical</option><option value="Online">Online</option></select></label>
-      <label class="field">Application status<select data-admin-filter><option value="">All statuses</option><option value="Pending">Pending</option><option value="Contacted">Contacted</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></label>
+      <label class="field">Application status<select data-admin-filter><option value="">All statuses</option><option value="Pending">Pending</option><option value="Contacted">Contacted</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option><option value="Registered">Registered (legacy)</option><option value="Closed">Closed (legacy)</option></select></label>
       <div class="admin-filter-actions">
         <button class="button button-navy" type="submit">Apply filters</button>
         <button class="button button-outline-dark" type="button" data-admin-reset>Clear filters</button>
